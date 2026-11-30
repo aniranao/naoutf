@@ -1,6 +1,6 @@
 #include "naoutf/GraphemeBreak.h"
 #include "GenericReader.h"
-#include "naoutf/Defination.h"
+#include "naoutf/Definition.h"
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>

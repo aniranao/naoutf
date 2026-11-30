@@ -4,6 +4,30 @@ Unicode library, what do you want?
 
 This library ***WAS WRITTEN for educational purpose*** and has its scope.
 
+## C++, python version & Unicode version
+
+This library required C++17.
+
+Tested compiler: clang (LLVM 23), gcc (GCC 16), MSVC (MSVC 19)
+
+Python required >=3.12 but Python I hasn't tested yet.
+
+## Build
+
+This project bumbled Unicode UCD and all needed generated headers by default.  
+So, just `cmake -B build && cmake --build build`
+
+If you want change Unicode UCD file, or re-create generated headers, read Makefile.
+
+```sh
+rm ./unicode/* # UCD here
+rm ./gen2/* # generated headers here
+
+make gen # or make unicodedata && make gen
+```
+
+***DO NOT USE `build` FROM MAKEFILE IF YOU HASN'T READ IT!***
+
 ## Stuff
 
 - [x] character width in terminal

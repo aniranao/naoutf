@@ -1,5 +1,5 @@
 #include "naoutf/GraphemeBreak.h"
-#include "naoutf/Defination.h" // IWYU pragma: keep
+#include "naoutf/Definition.h"
 #include "gtest/gtest.h"
 #include <cstddef>
 #include <cstdint>

@@ -1,7 +1,7 @@
 #ifndef NAOUTF_CHARWIDTH_H
 #define NAOUTF_CHARWIDTH_H
 
-#include "naoutf/Defination.h"
+#include "naoutf/Definition.h"
 
 namespace naoutf {
 int charwidth_west(UTF32 CP);

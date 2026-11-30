@@ -39,7 +39,7 @@ gen2/GraphemeBreak.generated.h:
 gen2/GraphemeBreakTests.generated.h:
 	python3 ./gen/grapheme_gen_test.py $@
 
-gen: gen2/GraphemeBreakTests.generated.h gen2/GraphemeBreak.generated.h gen2/CharWidth.generated.h
+gen: unicodedata gen2/GraphemeBreakTests.generated.h gen2/GraphemeBreak.generated.h gen2/CharWidth.generated.h
 
 unicodedata: unicode/emoji-data.txt unicode/DerivedCoreProperties.txt unicode/GraphemeBreakTest.txt unicode/GraphemeBreakProperty.txt unicode/LICENSE unicode/EastAsianWidth.txt unicode/UnicodeData.txt
 

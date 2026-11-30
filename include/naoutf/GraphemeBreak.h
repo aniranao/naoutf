@@ -1,7 +1,7 @@
 #ifndef NAOUTF_GRAPHEMEBREAK_H
 #define NAOUTF_GRAPHEMEBREAK_H
 
-#include "naoutf/Defination.h"
+#include "naoutf/Definition.h"
 #include "naoutf/Endian.h"
 #include <cstdint>
 

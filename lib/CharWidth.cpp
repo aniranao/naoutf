@@ -1,5 +1,5 @@
 #include "naoutf/CharWidth.h"
-#include "naoutf/Defination.h"
+#include "naoutf/Definition.h"
 
 using namespace naoutf;
 

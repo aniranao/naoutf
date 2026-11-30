@@ -1,5 +1,5 @@
-#ifndef NAOUTF_DEFINATION_H
-#define NAOUTF_DEFINATION_H
+#ifndef NAOUTF_DEFINITION_H
+#define NAOUTF_DEFINITION_H
 
 #include <cstdint>
 #include <string_view>
@@ -25,7 +25,7 @@
 #endif
 
 #if defined(_MSC_VER)
-#  define __force_inline
+#  define NAOUTF_ALWAYS_INLINE __forceinline
 #elif NAOUTF_HAS_ATTRIBUTE(always_inline)
 #  define NAOUTF_ALWAYS_INLINE __attribute__((always_inline)) inline
 #else
