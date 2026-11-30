@@ -22,6 +22,7 @@ If you want change Unicode UCD file, or re-create generated headers, read Makefi
 ```sh
 rm ./unicode/* # UCD here
 rm ./gen2/* # generated headers here
+# DO NOT DELETE ./gen/*! (scripts in here)
 
 make gen # or make unicodedata && make gen
 ```
