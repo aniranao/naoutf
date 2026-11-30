@@ -66,24 +66,19 @@ target_compile_options(naoutf PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
                                       ${NAOUTF_LIB_FLAGS})
 
 if(NAOUTF_TESTS)
-  set(CMAKE_CXX_STANDARD 17)
-  set(CMAKE_CXX_STANDARD_REQUIRED ON)
-  set(CMAKE_CXX_EXTENSIONS OFF)
-  set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
-
   include(FetchContent)
 
-  FetchContent_Declare(
-    fmt
-    GIT_REPOSITORY https://github.com/fmtlib/fmt
-    GIT_TAG 12.2.1)
-  FetchContent_MakeAvailable(fmt)
+  # FetchContent_Declare(
+  #   fmt
+  #   GIT_REPOSITORY https://github.com/fmtlib/fmt
+  #   GIT_TAG 12.2.1)
+  # FetchContent_MakeAvailable(fmt)
 
-  add_executable(libnaoutf_test ${CMAKE_CURRENT_SOURCE_DIR}/test/Main.cpp)
-  target_link_libraries(libnaoutf_test PRIVATE naoutf)
-  target_compile_options(libnaoutf_test PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
-                                                ${NAOUTF_LIB_FLAGS})
-  target_link_libraries(libnaoutf_test PRIVATE fmt::fmt)
+  # add_executable(libnaoutf_test ${CMAKE_CURRENT_SOURCE_DIR}/test/Main.cpp)
+  # target_link_libraries(libnaoutf_test PRIVATE naoutf)
+  # target_compile_options(libnaoutf_test PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
+  #                                               ${NAOUTF_LIB_FLAGS})
+  # target_link_libraries(libnaoutf_test PRIVATE fmt::fmt)
 
   enable_testing()
 
@@ -95,9 +90,7 @@ if(NAOUTF_TESTS)
 
   add_executable(libnaoutf_unittests
                  ${CMAKE_CURRENT_SOURCE_DIR}/unittests/GraphemeBreakTest.cpp)
-  target_compile_definitions(
-    libnaoutf_unittests
-    PRIVATE UNICODE_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}/unicode/")
+  target_compile_features(libnaoutf_unittests PRIVATE cxx_std_17)
   target_link_libraries(libnaoutf_unittests PRIVATE naoutf GTest::gtest_main)
   target_include_directories(libnaoutf_unittests
   PRIVATE

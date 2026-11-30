@@ -41,7 +41,7 @@ gen2/GraphemeBreakTests.generated.h:
 
 gen: gen2/GraphemeBreakTests.generated.h gen2/GraphemeBreak.generated.h gen2/CharWidth.generated.h
 
-unicodedata: unicode/GraphemeBreakTest.txt unicode/GraphemeBreakProperty.txt unicode/LICENSE unicode/EastAsianWidth.txt unicode/UnicodeData.txt
+unicodedata: unicode/emoji-data.txt unicode/DerivedCoreProperties.txt unicode/GraphemeBreakTest.txt unicode/GraphemeBreakProperty.txt unicode/LICENSE unicode/EastAsianWidth.txt unicode/UnicodeData.txt
 
 setup:
 	cmake -B build -DCMAKE_CXX_COMPILER=$(CXX) -DCMAKE_CXX_FLAGS="$(CXXFLAGS)" $(CMAKEFLAGS)
