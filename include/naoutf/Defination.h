@@ -2,6 +2,7 @@
 #define NAOUTF_DEFINATION_H
 
 #include <cstdint>
+#include <string_view>
 
 #ifdef __has_attribute
 #  define NAOUTF_HAS_ATTRIBUTE(x) __has_attribute(x)
@@ -16,22 +17,41 @@
 #endif
 
 #if NAOUTF_HAS_BUILTIN(__builtin_expect) || defined(__GNUC__)
-#  define NAOUTF_LIKELY(EXPR) __builtin_expect((bool)(EXPR), true)
-#  define NAOUTF_UNLIKELY(EXPR) __builtin_expect((bool)(EXPR), false)
+#  define NAOUTF_LIKELY(EXPR) __builtin_expect(static_cast<bool>(EXPR), true)
+#  define NAOUTF_UNLIKELY(EXPR) __builtin_expect(static_cast<bool>(EXPR), false)
 #else
-#  define UTF_LIKELY(EXPR) (EXPR)
-#  define UTF_UNLIKELY(EXPR) (EXPR)
+#  define NAOUTF_LIKELY(EXPR) (EXPR)
+#  define NAOUTF_UNLIKELY(EXPR) (EXPR)
+#endif
+
+#if defined(_MSC_VER)
+#  define __force_inline
+#elif NAOUTF_HAS_ATTRIBUTE(always_inline)
+#  define NAOUTF_ALWAYS_INLINE __attribute__((always_inline)) inline
+#else
+#  define NAOUTF_ALWAYS_INLINE inline
 #endif
 
 namespace naoutf {
 using UTF32 = uint32_t;
 using UTF8 = uint8_t;
+using UTF16 = uint16_t;
 
 constexpr UTF32 kMaxCodepoint = 0x10FFFF;
+constexpr UTF32 kReplaceCharacter = 0xFFFD;
 
-enum NaoUtfStatus {
-  Invalid = -1,
-};
+enum NaoUtfStatus { Invalid = -1, Truncated = -2, EndOfString = -3 };
+
+inline std::string_view NaoUtfStatus2String(NaoUtfStatus Stat) {
+  switch (Stat) {
+  case Invalid:
+    return "Invalid codepoint";
+  case Truncated:
+    return "String was truncated";
+  case EndOfString:
+    return "End of string";
+  }
+}
 } // namespace naoutf
 
 #endif

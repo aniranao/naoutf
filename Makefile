@@ -1,14 +1,11 @@
-CXXFLAGS :=  -fno-exceptions -fno-rtti -fsanitize=undefined,address
-CCFLAGS := -fsanitize=undefined,address
+CXXFLAGS := 
+CMAKEFLAGS := -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_COLOR_DIAGNOSTICS=ON -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON
 
-CMAKEFLAGS := -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_COLOR_DIAGNOSTICS=ON -GNinja -DCMAKE_LINKER_TYPE=LLD -DCMAKE_BUILD_TYPE=Debug
-
-CC := clang
-CXX := clang++
+CXX := g++
 
 UNICODE_VERSION := latest
 
-.PHONY: unicodedata build all setup clean gen
+.PHONY: unicodedata build all setup clean gen format test
 
 all: unicodedata gen build
 
@@ -30,18 +27,34 @@ unicode/GraphemeBreakProperty.txt:
 unicode/emoji-data.txt:
 	wget -O $@ https://www.unicode.org/Public/$(UNICODE_VERSION)/ucd/emoji/emoji-data.txt
 
+unicode/GraphemeBreakTest.txt:
+	wget -O $@ https://www.unicode.org/Public/$(UNICODE_VERSION)/ucd/auxiliary/GraphemeBreakTest.txt
+
 gen2/CharWidth.generated.h:
-	./gen/charwidth.py $@
+	python3 ./gen/charwidth.py $@
 
-gen: gen2/CharWidth.generated.h
+gen2/GraphemeBreak.generated.h:
+	python3 ./gen/grapheme_break.py $@
 
-unicodedata: unicode/GraphemeBreakProperty.txt unicode/LICENSE unicode/EastAsianWidth.txt unicode/UnicodeData.txt
+gen2/GraphemeBreakTests.generated.h:
+	python3 ./gen/grapheme_gen_test.py $@
+
+gen: gen2/GraphemeBreakTests.generated.h gen2/GraphemeBreak.generated.h gen2/CharWidth.generated.h
+
+unicodedata: unicode/GraphemeBreakTest.txt unicode/GraphemeBreakProperty.txt unicode/LICENSE unicode/EastAsianWidth.txt unicode/UnicodeData.txt
 
 setup:
-	cmake -B build -DCMAKE_CXX_COMPILER=$(CXX) -DCMAKE_C_COMPILER=$(CC) -DCMAKE_CXX_FLAGS="$(CXXFLAGS)" -DCMAKE_C_FLAGS="$(CCFLAGS)" $(CMAKEFLAGS)
+	cmake -B build -DCMAKE_CXX_COMPILER=$(CXX) -DCMAKE_CXX_FLAGS="$(CXXFLAGS)" $(CMAKEFLAGS)
 
 build: setup
 	cmake --build build
 
+test: build
+	./build/libnaoutf_unittests # ctest is also supported
+
 clean:
 	rm -rf build
+
+format:
+	clang-format -i include/naoutf/*.h lib/*.h lib/*.cpp unittests/*.cpp
+	ruff --config gen/pyproject.toml format gen/*.py

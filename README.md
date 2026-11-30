@@ -9,7 +9,7 @@ Code is really messy.
 ## Stuffs
 
 - [x] character width in terminal
-- [ ] grapheme break
+- [x] grapheme break
 
 ## License
 
