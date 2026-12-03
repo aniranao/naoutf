@@ -12,6 +12,13 @@ Tested compiler: clang (LLVM 23), gcc (GCC 16), MSVC (MSVC 19)
 
 Python required >=3.12 but Python I hasn't tested yet.
 
+Unicode version: 18.0.0
+(grapheme break applied with this version, [UAX#29 Revision 49](https://www.unicode.org/reports/tr29/#Modifications))
+
+Unicode version can check via macros `NAOUTF_NATIVE_UNICODE_VERSION_MAJOR`, `NAOUTF_NATIVE_UNICODE_VERSION_MINOR`, and `NAOUTF_NATIVE_UNICODE_VERSION_PATCH` (as integer) in `naoutf/Definition.h`.
+note: `NAOUTF_NATIVE_UNICODE_VERSION_*` are this library was designed for that version.
+For the UCD? Sorry...
+
 ## Build
 
 This project bumbled Unicode UCD and all needed generated headers by default.  

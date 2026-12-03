@@ -32,6 +32,10 @@
 #  define NAOUTF_ALWAYS_INLINE inline
 #endif
 
+#define NAOUTF_NATIVE_UNICODE_VERSION_MAJOR 18
+#define NAOUTF_NATIVE_UNICODE_VERSION_MINOR 0
+#define NAOUTF_NATIVE_UNICODE_VERSION_PATCH 0
+
 namespace naoutf {
 using UTF32 = uint32_t;
 using UTF8 = uint8_t;
