@@ -124,52 +124,67 @@ struct UTF8Trait {
     if (N == 0)
       return makeErr(EndOfString, 0);
 
-    CPType B = Str[0];
-    if (B <= 0x7F) {
-      return makeOk(B, 1);
+    UTF32 B0 = Str[0];
+    if (B0 <= 0x7F) {
+      return makeOk(B0, 1);
     }
 
-    UTF32 CP = 0;
-    size_t Needed = 0;
-    UTF32 Lower = 0x80;
-    UTF32 Upper = 0xBF;
+    // 2 bytes
+    if (B0 >= 0xC2 && B0 <= 0xDF) {
+      if (NAOUTF_UNLIKELY(N < 2))
+        return makeErr(Truncated, 0);
 
-    if (B >= 0xC2 && B <= 0xDF) {
-      Needed = 1;
-      CP = B & 0x1F;
-    } else if (B >= 0xE0 && B <= 0xEF) {
-      if (B == 0xE0)
-        Lower = 0xA0;
-      else if (B == 0xED)
-        Upper = 0x9F;
-      Needed = 2;
-      CP = B & 0x0F;
-    } else if (B >= 0xF0 && B <= 0xF4) {
-      if (B == 0xF0)
-        Lower = 0x90;
-      else if (B == 0xF4)
-        Upper = 0x8F;
-      Needed = 3;
-      CP = B & 0x7;
-    } else {
-      return makeErr(Invalid, 1);
+      UTF32 B1 = Str[1];
+
+      if (B1 < 0x80 || B1 > 0xBF)
+        return makeErr(Invalid, 1);
+
+      UTF32 CP = ((B0 & 0x1FU) << 6) | (B1 & 0x3FU);
+
+      return makeOk(CP, 2);
     }
 
-    for (size_t i = 1; i <= Needed; ++i) {
-      if (i >= N) {
-        return makeErr(Truncated, 1);
-      }
+    // 3 bytes
+    if (B0 >= 0xE0 && B0 <= 0xEF) {
+      if (NAOUTF_UNLIKELY(N < 3))
+        return makeErr(Truncated, 0);
 
-      CPType Curr = Str[i];
-      if (Curr < Lower || Curr > Upper) {
-        return makeErr(Invalid, i);
-      }
-      Lower = 0x80;
-      Upper = 0xBF;
-      CP = (CP << 6) | (Curr & 0x3F);
+      UTF32 B1 = Str[1];
+      if (B1 < (B0 == 0xE0 ? 0xA0 : 0x80) || B1 > (B0 == 0xED ? 0x9F : 0xBF))
+        return makeErr(Invalid, 1);
+
+      UTF32 B2 = Str[2];
+      if (B2 < 0x80 || B2 > 0xBF)
+        return makeErr(Invalid, 2);
+
+      UTF32 CP = ((B0 & 0x0FU) << 12) | ((B1 & 0x3FU) << 6) | (B2 & 0x3FU);
+      return makeOk(CP, 3);
     }
 
-    return makeOk(CP, Needed + 1);
+    // 4 bytes
+    if (B0 >= 0xF0 && B0 <= 0xF4) {
+      if (NAOUTF_UNLIKELY(N < 4))
+        return makeErr(Truncated, 0);
+
+      UTF32 B1 = Str[1];
+      if (B1 < (B0 == 0xF0 ? 0x90 : 0x80) || B1 > (B0 == 0xF4 ? 0x8F : 0xBF))
+        return makeErr(Invalid, 1);
+
+      UTF32 B2 = Str[2];
+      if (B2 < 0x80 || B2 > 0xBF)
+        return makeErr(Invalid, 2);
+
+      UTF32 B3 = Str[3];
+      if (B3 < 0x80 || B3 > 0xBF)
+        return makeErr(Invalid, 3);
+
+      UTF32 CP = ((B0 & 0x07U) << 18) | ((B1 & 0x3FU) << 12) |
+                 ((B2 & 0x3FU) << 6) | (B3 & 0x3FU);
+
+      return makeOk(CP, 4);
+    }
+
+    return makeErr(Invalid, 1);
   }
 };
 

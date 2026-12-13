@@ -68,17 +68,17 @@ target_compile_options(naoutf PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
 if(NAOUTF_TESTS)
   include(FetchContent)
 
-  # FetchContent_Declare(
-  #   fmt
-  #   GIT_REPOSITORY https://github.com/fmtlib/fmt
-  #   GIT_TAG 12.2.1)
-  # FetchContent_MakeAvailable(fmt)
+  FetchContent_Declare(
+    fmt
+    GIT_REPOSITORY https://github.com/fmtlib/fmt
+    GIT_TAG 12.2.1)
+  FetchContent_MakeAvailable(fmt)
 
-  # add_executable(libnaoutf_test ${CMAKE_CURRENT_SOURCE_DIR}/test/Main.cpp)
-  # target_link_libraries(libnaoutf_test PRIVATE naoutf)
-  # target_compile_options(libnaoutf_test PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
-  #                                               ${NAOUTF_LIB_FLAGS})
-  # target_link_libraries(libnaoutf_test PRIVATE fmt::fmt)
+  add_executable(libnaoutf_test ${CMAKE_CURRENT_SOURCE_DIR}/test/Main.cpp)
+  target_link_libraries(libnaoutf_test PRIVATE naoutf)
+  target_compile_options(libnaoutf_test PRIVATE ${NAOUTF_LIB_WARNING_FLAGS}
+                                                ${NAOUTF_LIB_FLAGS})
+  target_link_libraries(libnaoutf_test PRIVATE fmt::fmt)
 
   enable_testing()
 
