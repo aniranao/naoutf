@@ -223,7 +223,7 @@ template <endianness Endian> struct UTF16Trait {
       return makeErr(Invalid, 1);
 
     if (N < 2)
-      return makeErr(Truncated, 1);
+      return makeErr(Truncated, 0);
 
     CPType B1 = byte_swap(Str[1], Endian);
     if (B1 < 0xDC00 || B1 > 0xDFFF)
