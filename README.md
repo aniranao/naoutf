@@ -12,6 +12,8 @@ Tested compiler: clang (LLVM 23), gcc (GCC 16), MSVC (MSVC 19)
 
 Python required >=3.12 but Python I hasn't tested yet.
 
+Lua? Lua >= 5.3, in directory `gen_lua/` (exp).
+
 Unicode version: 18.0.0
 (grapheme break applied with this version, [UAX#29 Revision 49](https://www.unicode.org/reports/tr29/#Modifications))
 
